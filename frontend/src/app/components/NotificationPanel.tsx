@@ -1,6 +1,7 @@
 import { X, Clock, CheckCircle2 } from "lucide-react";
 import { useState, useEffect, useMemo } from "react";
 import { formatDuration } from "@/utils/formatDuration";
+import { getCategoryColorLight } from "@/utils/calendarUtils";
 
 interface NotificationPanelProps {
   isOpen: boolean;
@@ -26,18 +27,18 @@ interface NotificationPanelProps {
   onTodoClick?: (todoId: string) => void;
 }
 
-export function NotificationPanel({ 
-  isOpen, 
-  onClose, 
-  todos, 
-  readNotificationIds = new Set(), 
+export function NotificationPanel({
+  isOpen,
+  onClose,
+  todos,
+  readNotificationIds = new Set(),
   readUpcomingNotificationIds = new Set(),
   readPastNotificationIds = new Set(),
-  onMarkAsRead, 
-  onTodoClick 
+  onMarkAsRead,
+  onTodoClick
 }: NotificationPanelProps) {
   const [activeTab, setActiveTab] = useState<"past" | "upcoming">("upcoming");
-  
+
   // 탭별 읽음 상태 관리
   const readTodos = useMemo(() => {
     return activeTab === 'past' ? readPastNotificationIds : readUpcomingNotificationIds;
@@ -62,14 +63,14 @@ export function NotificationPanel({
 
     notifications.forEach(todo => {
       if (!todo.date) return;
-      
+
       const reminders = todo.notificationReminders || todo.notification_reminders || [];
       if (reminders.length === 0) return;
 
       const todoDate = todo.date;
       const todoTime = todo.time || todo.startTime || "00:00";
       const [hours, minutes] = todoTime.split(':').map(Number);
-      
+
       // 일정 날짜/시간 계산
       const todoDateTime = new Date(todoDate);
       todoDateTime.setHours(hours, minutes, 0, 0);
@@ -78,7 +79,7 @@ export function NotificationPanel({
       reminders.forEach((reminder: { value: number; unit: string }) => {
         const value = reminder.value || 30;
         const unit = reminder.unit || 'minutes';
-        
+
         // 알림 시간 계산
         let notificationDateTime = new Date(todoDateTime);
         if (unit === 'minutes') {
@@ -130,25 +131,15 @@ export function NotificationPanel({
     }
   };
 
-  const getCategoryColor = (category: string) => {
-    const colors: { [key: string]: string } = {
-      공부: "bg-[#E0F2FE] text-[#0EA5E9]",
-      업무: "bg-[#F3E8FF] text-[#A855F7]",
-      약속: "bg-[#FCE7F3] text-[#EC4899]",
-      생활: "bg-[#D1FAE5] text-[#10B981]",
-      건강: "bg-[#FFF0EB] text-[#FF9B82]",
-      구글: "bg-[#E8F5E9] text-[#00085c]",
-      기타: "bg-[#FEF3C7] text-[#F59E0B]",
-    };
-    return colors[category] || colors["기타"];
-  };
+  // getCategoryColor is replaced with getCategoryColorLight from calendarUtils
+  const getCategoryColor = getCategoryColorLight;
 
   const formatDate = (dateStr: string) => {
     const date = new Date(dateStr);
     const today = new Date();
     const tomorrow = new Date(today);
     tomorrow.setDate(tomorrow.getDate() + 1);
-    
+
     if (dateStr === today.toISOString().split('T')[0]) {
       return "오늘";
     } else if (dateStr === tomorrow.toISOString().split('T')[0]) {
@@ -177,7 +168,7 @@ export function NotificationPanel({
       {/* 팝업 컨테이너 */}
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
         <div
-          className="bg-white rounded-2xl shadow-2xl max-w-[400px] w-full max-h-[85vh] flex flex-col pointer-events-auto transform transition-all duration-200"
+          className="bg-white rounded-2xl shadow-2xl max-w-[375px] w-full max-h-[85vh] flex flex-col pointer-events-auto transform transition-all duration-200"
           onClick={(e) => e.stopPropagation()}
           style={{
             animation: 'slideUp 0.2s ease-out'
@@ -202,11 +193,10 @@ export function NotificationPanel({
           <div className="flex border-b border-[#E5E7EB] bg-white">
             <button
               onClick={() => setActiveTab("past")}
-              className={`flex-1 py-3 px-4 text-sm font-medium transition-colors relative ${
-                activeTab === "past"
+              className={`flex-1 py-3 px-4 text-sm font-medium transition-colors relative ${activeTab === "past"
                   ? "text-[#FF9B82] border-b-2 border-[#FF9B82]"
                   : "text-[#6B7280] hover:text-[#1F2937]"
-              }`}
+                }`}
             >
               지나간 알림
               {unreadPastCount > 0 && (
@@ -217,11 +207,10 @@ export function NotificationPanel({
             </button>
             <button
               onClick={() => setActiveTab("upcoming")}
-              className={`flex-1 py-3 px-4 text-sm font-medium transition-colors relative ${
-                activeTab === "upcoming"
+              className={`flex-1 py-3 px-4 text-sm font-medium transition-colors relative ${activeTab === "upcoming"
                   ? "text-[#FF9B82] border-b-2 border-[#FF9B82]"
                   : "text-[#6B7280] hover:text-[#1F2937]"
-              }`}
+                }`}
             >
               예정된 알림
               {unreadUpcomingCount > 0 && (
@@ -252,15 +241,14 @@ export function NotificationPanel({
                   return (
                     <div
                       key={todo.id}
-                      className={`flex gap-3 p-3 rounded-lg border transition-all cursor-pointer ${
-                        todo.completed
+                      className={`flex gap-3 p-3 rounded-lg border transition-all cursor-pointer ${todo.completed
                           ? "bg-[#F9FAFB] border-[#E5E7EB]"
                           : isUnread && activeTab === "past"
-                          ? "bg-[#FEF2F2] border-[#FECACA]"
-                          : isUnread && activeTab === "upcoming"
-                          ? "bg-[#F0FDF4] border-[#BBF7D0]"
-                          : "bg-white border-[#E5E7EB]"
-                      }`}
+                            ? "bg-[#FEF2F2] border-[#FECACA]"
+                            : isUnread && activeTab === "upcoming"
+                              ? "bg-[#F0FDF4] border-[#BBF7D0]"
+                              : "bg-white border-[#E5E7EB]"
+                        }`}
                       onClick={(e) => {
                         e.stopPropagation();
                         // 알림 클릭 시 읽음 처리 (일정 상세보기 열기 전에)
@@ -273,13 +261,12 @@ export function NotificationPanel({
                       {/* Time Indicator */}
                       <div className="flex-shrink-0 flex flex-col items-center">
                         <div
-                          className={`w-8 h-8 rounded-full flex items-center justify-center ${
-                            todo.completed
+                          className={`w-8 h-8 rounded-full flex items-center justify-center ${todo.completed
                               ? "bg-[#10B981] text-white"
                               : activeTab === "past"
-                              ? "bg-[#D1D5DB] text-white"
-                              : "bg-[#FFE8E0] text-[#FF9B82]"
-                          }`}
+                                ? "bg-[#D1D5DB] text-white"
+                                : "bg-[#FFE8E0] text-[#FF9B82]"
+                            }`}
                         >
                           {todo.completed ? (
                             <CheckCircle2 size={16} strokeWidth={2.5} />
@@ -289,9 +276,8 @@ export function NotificationPanel({
                         </div>
                         {isUnread && (
                           <div
-                            className={`w-2 h-2 rounded-full mt-1 ${
-                              activeTab === "past" ? "bg-[#EF4444]" : "bg-[#10B981]"
-                            }`}
+                            className={`w-2 h-2 rounded-full mt-1 ${activeTab === "past" ? "bg-[#EF4444]" : "bg-[#10B981]"
+                              }`}
                           />
                         )}
                       </div>
@@ -300,11 +286,10 @@ export function NotificationPanel({
                       <div className="flex-1 min-w-0">
                         <div className="flex items-start justify-between gap-2 mb-1">
                           <h3
-                            className={`font-medium text-sm ${
-                              todo.completed
+                            className={`font-medium text-sm ${todo.completed
                                 ? "line-through text-[#9CA3AF]"
                                 : "text-[#1F2937]"
-                            }`}
+                              }`}
                           >
                             {todo.title}
                           </h3>
@@ -331,9 +316,8 @@ export function NotificationPanel({
                             <>
                               <span className="text-[#D1D5DB]">•</span>
                               <span
-                                className={`font-medium ${
-                                  todo.completed ? "text-[#9CA3AF]" : "text-[#6B7280]"
-                                }`}
+                                className={`font-medium ${todo.completed ? "text-[#9CA3AF]" : "text-[#6B7280]"
+                                  }`}
                               >
                                 {todoTime}
                               </span>

@@ -1,6 +1,6 @@
 # MomFlow 시스템 시작 스크립트
-$backend = "C:\Users\USER\OneDrive\Desktop\ainote\momflow\backend"
-$frontend = "C:\Users\USER\OneDrive\Desktop\ainote\momflow\frontend"
+$backend = "$PSScriptRoot\choi-1\backend"
+$frontend = "$PSScriptRoot\choi-1\frontend"
 
 Write-Host "`n" -ForegroundColor Cyan
 Write-Host "=" -NoNewline -ForegroundColor Yellow

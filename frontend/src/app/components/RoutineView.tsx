@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Plus, X, Clock, FileText, Tag } from "lucide-react";
 import { toast } from "sonner";
 import { formatDuration } from "@/utils/formatDuration";
+import { getTimePosition, getDurationHeight } from "@/utils/calendarUtils";
 
 // 시간표 관리 컴포넌트
 export interface RoutineItem {
@@ -110,15 +111,7 @@ export function RoutineView({
     return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
   };
 
-  const getTimePosition = (time: string) => {
-    const [hours, minutes] = time.split(":").map(Number);
-    const totalMinutes = hours * 60 + minutes;
-    return (totalMinutes / (24 * 60)) * 100;
-  };
-
-  const getDurationHeight = (duration: number) => {
-    return (duration / (24 * 60)) * 100;
-  };
+  // getTimePosition, getDurationHeight are now imported from @/utils/calendarUtils
 
   // hex 색상을 rgba로 변환하는 헬퍼 함수
   const hexToRgba = (hex: string, alpha: number = 0.8): string => {

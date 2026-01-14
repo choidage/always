@@ -100,7 +100,7 @@ export function LoginScreen() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#FFE8E0] to-[#FFF5F2] flex flex-col items-center justify-center px-6 relative max-w-[375px] mx-auto">
+    <div className="min-h-screen bg-gradient-to-b from-[#FFE8E0] to-[#FFF5F2] flex flex-col items-center justify-center px-6 relative w-full">
       {/* Back Button */}
       <button
         onClick={handleBack}

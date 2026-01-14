@@ -7,10 +7,10 @@ backend/.venv/
 .python-version
 
 # Environment Variables
-.env
-backend/.env
-frontend/.env
-frontend/.env.local
+# .env
+# backend/.env
+# frontend/.env
+# frontend/.env.local
 
 # Database
 *.db

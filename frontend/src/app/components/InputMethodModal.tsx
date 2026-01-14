@@ -615,7 +615,7 @@ export function InputMethodModal({ isOpen, onClose, onSelect, initialMethod }: I
       {/* 팝업 컨테이너 */}
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
         <div
-          className="bg-white rounded-2xl shadow-2xl max-w-[400px] w-full max-h-[85vh] flex flex-col pointer-events-auto transform transition-all duration-200 overflow-hidden"
+          className="bg-white rounded-2xl shadow-2xl max-w-[375px] w-full max-h-[85vh] flex flex-col pointer-events-auto transform transition-all duration-200 overflow-hidden"
           onClick={(e) => e.stopPropagation()}
           style={{
             animation: 'slideUp 0.2s ease-out'

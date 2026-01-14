@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { RoutineItem } from "./RoutineView";
 import { formatDuration } from "@/utils/formatDuration";
+import { getCategoryColor, getTimePosition, getDurationHeight } from "@/utils/calendarUtils";
 
 interface DayCalendarProps {
   todos: Array<{
@@ -83,28 +84,7 @@ export function DayCalendar({ todos, routines = [], onTodoUpdate, onTodoClick }:
     return regularTodos;
   };
 
-  const getTimePosition = (time: string) => {
-    const [hours, minutes] = time.split(":").map(Number);
-    const totalMinutes = hours * 60 + minutes;
-    return (totalMinutes / (24 * 60)) * 100;
-  };
-
-  const getDurationHeight = (duration: number) => {
-    return (duration / (24 * 60)) * 100;
-  };
-
-  const getCategoryColor = (category: string) => {
-    const colors: { [key: string]: string } = {
-      공부: "bg-[#0EA5E9] text-white",
-      업무: "bg-[#A855F7] text-white",
-      약속: "bg-[#EC4899] text-white",
-      생활: "bg-[#10B981] text-white",
-      건강: "bg-[#FF9B82] text-white",
-      구글: "bg-[#00085c] text-white",
-      기타: "bg-[#F59E0B] text-white",
-    };
-    return colors[category] || colors["기타"];
-  };
+  // getTimePosition, getDurationHeight, getCategoryColor are now imported from @/utils/calendarUtils
 
   const handleMouseDown = (e: React.MouseEvent, todoId: string, time: string, duration: number) => {
     e.stopPropagation();

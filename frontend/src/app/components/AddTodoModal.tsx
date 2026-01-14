@@ -546,7 +546,7 @@ export function AddTodoModal({ isOpen, onClose, onSave, initialData, onOpenInput
       {/* 팝업 컨테이너 */}
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
         <div
-          className="bg-white rounded-2xl shadow-2xl max-w-[400px] w-full max-h-[85vh] flex flex-col pointer-events-auto transform transition-all duration-200 overflow-hidden"
+          className="bg-white rounded-2xl shadow-2xl max-w-[375px] w-full max-h-[85vh] flex flex-col pointer-events-auto transform transition-all duration-200 overflow-hidden"
           onClick={(e) => e.stopPropagation()}
           style={{
             animation: 'slideUp 0.2s ease-out'
@@ -636,11 +636,10 @@ export function AddTodoModal({ isOpen, onClose, onSave, initialData, onOpenInput
                               };
                             });
                           }}
-                          className={`px-3 py-2 rounded-full text-sm font-medium flex items-center justify-center gap-1 flex-shrink-0 transition-all ${
-                            isSelected
+                          className={`px-3 py-2 rounded-full text-sm font-medium flex items-center justify-center gap-1 flex-shrink-0 transition-all ${isSelected
                               ? 'bg-[#FF9B82] text-white shadow-sm'
                               : 'bg-[#F3F4F6] text-[#6B7280] hover:bg-[#E5E7EB]'
-                          }`}
+                            }`}
                         >
                           <span className="text-base">{member.emoji}</span>
                           <span>{member.name}</span>

@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { ChevronLeft, ChevronRight, X, Clock, Tag, FileText } from "lucide-react";
 import { formatDuration } from "@/utils/formatDuration";
+import { getTimePosition, getDurationHeight, getCategoryColorHex } from "@/utils/calendarUtils";
 
 interface FamilyMember {
   id: string;
@@ -141,43 +142,16 @@ export function WeekCalendar({ todos, familyMembers = [], selectedMembers = [], 
     return regularTodos;
   };
 
-  const getTimePosition = (time: string) => {
-    // 하루종일 일정은 시간 그리드 시작 부분에 표시 (0% 위치)
-    if (!time || time === '') {
-      return 0; // 시간 그리드의 맨 위 (0시 0분 위치)
-    }
-    const [hours, minutes] = time.split(":").map(Number);
-    const totalMinutes = hours * 60 + minutes;
-    return (totalMinutes / (24 * 60)) * 100;
-  };
-
-  const getDurationHeight = (duration: number, isAllDay: boolean = false) => {
-    // 하루종일 일정은 고정 높이
-    if (isAllDay) {
-      return 6; // 약 6% 높이
-    }
-    return (duration / (24 * 60)) * 100;
-  };
-
-  const getCategoryColor = (category: string) => {
-    const colors: { [key: string]: string } = {
-      공부: "#0EA5E9",
-      업무: "#A855F7",
-      약속: "#EC4899",
-      생활: "#10B981",
-      건강: "#FF9B82",
-      구글: "#00085c",
-      기타: "#F59E0B",
-    };
-    return colors[category] || colors["기타"];
-  };
+  // getTimePosition, getDurationHeight are now imported from @/utils/calendarUtils
+  // getCategoryColor is replaced with getCategoryColorHex from calendarUtils
+  const getCategoryColor = getCategoryColorHex;
 
   // 프로필 색상 가져오기
   const getMemberColor = (memberId?: string): string | undefined => {
     if (!memberId) return undefined;
     const member = familyMembers.find(m => m.id === memberId);
     if (!member) return undefined;
-    
+
     // rgba 형식인 경우 opacity 제거하고 hex로 변환
     if (member.color.startsWith('rgba')) {
       const rgbaMatch = member.color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
@@ -188,7 +162,7 @@ export function WeekCalendar({ todos, familyMembers = [], selectedMembers = [], 
         return `#${r.toString(16).padStart(2, '0')}${g.toString(16).padStart(2, '0')}${b.toString(16).padStart(2, '0')}`;
       }
     }
-    
+
     // hex 형식인 경우 그대로 반환
     return member.color.startsWith('#') ? member.color : `#${member.color}`;
   };
@@ -370,9 +344,9 @@ export function WeekCalendar({ todos, familyMembers = [], selectedMembers = [], 
                 const minHeight = 48;
                 const perItemHeight = 28;
                 const dynamicHeight = Math.max(minHeight, minHeight + (maxAllDayCount > 1 ? (maxAllDayCount - 1) * perItemHeight : 0));
-                
+
                 return (
-                  <div 
+                  <div
                     className="border-b border-[#F3F4F6] px-2 py-1 text-xs text-[#9CA3AF] flex items-center"
                     style={{ height: `${dynamicHeight}px` }}
                   >
@@ -394,16 +368,16 @@ export function WeekCalendar({ todos, familyMembers = [], selectedMembers = [], 
                 const isAllDay = todo.isAllDay || !todo.time || todo.time === '';
                 return isAllDay;
               });
-              
+
               // 하루종일 일정 개수에 따라 높이 계산
               const minHeight = 48; // 최소 높이 (h-12 = 48px)
               const perItemHeight = 28; // 각 일정당 높이
               const allDayHeight = Math.max(minHeight, minHeight + (allDayTodos.length > 1 ? (allDayTodos.length - 1) * perItemHeight : 0));
-              
+
               return (
                 <div key={dayIndex} className="relative border-r border-[#F3F4F6]">
                   {/* 일정을 위한 공간 - 동적 높이 */}
-                  <div 
+                  <div
                     className="border-b border-[#F3F4F6] hover:bg-[#FAFAFA] transition-colors relative"
                     style={{ height: `${allDayHeight}px` }}
                   >
@@ -464,7 +438,7 @@ export function WeekCalendar({ todos, familyMembers = [], selectedMembers = [], 
                     const isAllDay = false; // 필터링 후이므로 항상 false
                     const top = getTimePosition(todo.time);
                     const height = getDurationHeight(todo.duration, isAllDay);
-                    
+
                     // 프로필 색상 또는 카테고리 색상 결정
                     const memberColor = getMemberColor(todo.memberId);
                     const categoryColor = getCategoryColor(todo.category);
@@ -480,7 +454,7 @@ export function WeekCalendar({ todos, familyMembers = [], selectedMembers = [], 
                         const r = parseInt(hex.substring(0, 2), 16);
                         const g = parseInt(hex.substring(2, 4), 16);
                         const b = parseInt(hex.substring(4, 6), 16);
-                        
+
                         if (isAllDay) {
                           // 하루종일 일정: 색상을 더 진하게 (80% 밝기)하고 불투명하게
                           const darkerR = Math.floor(r * 0.8);

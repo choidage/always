@@ -3466,11 +3466,12 @@ export function CalendarHomeScreen() {
 
       {/* Floating Action Button (Add Todo) */}
       <button
-        className="fixed w-16 h-16 bg-[#FF9B82] rounded-full shadow-lg flex items-center justify-center text-white hover:bg-[#FF8A6D] transition-all hover:scale-110 z-40 cursor-move select-none"
+        className="absolute w-16 h-16 bg-[#FF9B82] rounded-full shadow-lg flex items-center justify-center text-white hover:bg-[#FF8A6D] hover:shadow-xl transition-colors z-40 cursor-pointer select-none"
         style={{
-          right: `24px`,
-          bottom: `80px`,
+          right: `16px`,
+          bottom: `24px`,
           transform: `translate(${fabPosition.x}px, ${fabPosition.y}px)`,
+          willChange: 'transform',
         }}
         aria-label="일정 추가"
         onMouseDown={handleFabMouseDown}
